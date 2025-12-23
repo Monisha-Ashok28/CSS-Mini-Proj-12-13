@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Day 13</title>
+    <style>
+
+        /* Project 1 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #333;
+            padding: 10px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background-color: #04AA6D; 
+            border-radius: 4px;
+        }
+        #check, .checkbtn {
+            display: none;
+        }
+        @media (max-width: 768px) {
+        .checkbtn {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .bar {
+            height: 3px;
+            width: 25px;
+            background-color: white;
+            margin: 3px 0;
+        }
+        .nav-links {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: #333;
+            top: 50px;
+            left: -100%; 
+            text-align: center;
+            flex-direction: column;
+            transition: all 0.5s;
+        }
+        .nav-links li {
+            margin: 20px 0;
+        }
+        #check:checked ~ .nav-links {
+            left: 0;
+        }
+        }
+
+        /* Project 2 */
+        .container {
+            display: flex;
+            gap: 20px;
+            position: relative; 
+            min-height: 400px; 
+        }
+        .card-row {
+            display: flex;
+            flex: 2;
+            gap: 20px;
+        }
+        .card {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex: 1;
+            height: fit-content;
+            transition: box-shadow 0.3s ease; 
+        }
+        .card:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15); 
+        }
+        .card-vertical-trigger {
+            flex: 1;
+            cursor: pointer; 
+        }
+        .card-horizontal-trigger{
+            flex: 1;
+            cursor: pointer;
+        }
+        h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        p {
+            color: #666;
+        }
+        .hover-content {
+            display: flex;
+            flex-direction: column; 
+            gap: 10px; 
+            position: absolute;
+            right: 0; 
+            top: 0;
+            width: 33%; 
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease; 
+        }
+        .card-vertical-trigger:hover + .hover-content,
+        .hover-content:hover { 
+            opacity: 1;
+            visibility: visible;
+        }
+        .card-horizontal-trigger:hover + .hover-content,
+        .hover-content:hover { 
+            opacity: 1;
+            visibility: visible;
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                min-height: auto; 
+            }
+            .card-row {
+                flex-direction: column;
+            }
+            .hover-content {
+                position: static;
+                width: 100%;
+                margin-top: 20px; 
+            } 
+        }
+
+        
+        /* Project 3 */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .product-card img {
+            max-width: 100%; 
+             height: auto;
+            border-radius: 4px;
+        }
+
+        @media (min-width: 600px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        /* Project 4 */
+
+        .hero {
+            background: #dacfcf;
+            padding: 60px 20px;
+        }
+
+        .hero h1 { 
+            font-size: 2rem; 
+        } 
+
+        .cta-btn {
+            padding: 12px 24px;
+            font-size: 1rem;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 40px 20px;
+            background-color: #bed2ee;
+        }
+        .feature-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #e5e8eb;
+        }
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem; 
+            }
+            .cta-btn {
+                padding: 15px 30px;
+                font-size: 1.2rem; 
+            }
+            .features {
+                grid-template-columns: repeat(3, 1fr); /* 3-Column Layout */
+                max-width: 1000px;
+                margin: 0 auto;
+            }
+        }
+
+
+        /* Project 5 */
+        .pricing-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: center;
+        }
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .pricing-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1025px) {
+            .pricing-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .pricing-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card h3 {
+            color: #64748b;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #242c39;
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .pricing-card ul li {
+            padding: 10px 0;
+            color: #475569;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .btn {
+            display: block;
+            padding: 12px;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #2563eb;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.1);
+        }
+
+        @media (min-width: 1025px) {
+            .pricing-card.popular {
+                transform: scale(1.05); 
+            }    
+        }
+
+        .pricing-card.popular .btn {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2563eb;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+
+        .testimonial-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #111827;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch; 
+        }
+        .slider-wrapper::-webkit-scrollbar {
+            height: 8px;
+        }
+        .slider-wrapper::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+        .testimonial-card {
+            flex: 0 0 100%; 
+            scroll-snap-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #374151;
+            margin-bottom: 15px;
+        }
+
+        .author {
+            font-weight: bold;
+            color: #2563eb;
+        }
+        @media (min-width: 601px) {
+            .testimonial-card {
+                flex: 0 0 calc(50% - 10px);
+            }
+        }
+        @media (min-width: 1025px) {
+            .testimonial-card {
+                flex: 0 0 calc(33.333% - 14px);
+            }
+            .scroll-hint {
+                display: none; 
+            }
+        }
+
+        .scroll-hint {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        } 
+
+        .site-footer {
+            background-color: #111827; /* Dark modern theme */
+            color: #f3f4f6;
+            padding: 60px 20px 20px;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        @media (min-width: 600px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        .footer-column h3, .footer-column h4 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }  
+        .footer-column p, .footer-column li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #9ca3af;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+             color: #9ca3af;
+              text-decoration: none;
+            transition: color 0.3s
+        }
+
+        .footer-column a:hover {
+            color: #3b82f6; 
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+             flex-wrap: wrap;
+        }
+
+.icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(35px, 5vw, 45px); 
+     height: clamp(35px, 5vw, 45px);
+    background-color: #1f2937;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white !important;
+}
+
+.icon-box:hover {
+    background-color: #3b82f6;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+      border-top: 1px solid #1f2937;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+
+.team-section{
+    background-color: #576a88;
+}
+.section-title {
+    text-align: center;
+    font-size: 2.25rem;
+    margin-bottom: 50px;
+    color: white;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+    .team-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .team-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.team-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    }
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.image-wrapper {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.3s ease;
+      }
+
+.hover-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(17, 24, 39, 0.9);
+    color: white;
+    padding: 20px;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+ .team-card:hover .hover-overlay {
+    transform: translateY(0);
+}
+
+.team-card:hover img {
+    filter: blur(2px);
+}
+
+.bio {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.socials a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 1px solid white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.socials a:hover {
+    background: white;
+    color: #111827;
+}
+.info {
+    padding: 20px;
+    text-align: center;
+}
+
+.info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+}
+
+.info .role {
+    color: #4b5563;
+    font-size: 0.95rem;
+}
+
+    </style>
+</head>
+<body>
+
+
+    <h1>Project 1</h1>
+    <nav class="navbar">
+    <div class="logo">BrandName</div>
+        <input type="checkbox" id="check">
+        <label for="check" class="checkbtn">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </label>
+        <ul class="nav-links">
+            <li><a class="active" href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    
+    <h1>Project 2</h1>
+    <div class="container">
+        <div class="card-row">
+        <div class="card card-horizontal-trigger">
+            <div class="card">
+                <h3>Card 1</h3>
+                <p>Content of Card 1</p>
+            </div>
+        <div class="hover-content">
+            <div class="card">
+                <h3>Card 1</h3>
+                <p>Content of Card 1</p>
+            </div>
+            <div class="card">
+                <h3>Card 2</h3>
+                <p>Content of Card 2</p>
+            </div>
+            <div class="card">
+                <h3>Card 3</h3>
+                <p>Content of Card 3</p>
+            </div>
+        </div>
+            </div>
+            <div class="card">
+                <h3>Card 2</h3>
+                <p>Content of Card 2</p>
+            </div>
+        </div>
+
+        <div class="card card-vertical-trigger">
+            <h3>Card 3</h3>
+            <p>Content of Card 3</p>
+        </div>
+        <div class="hover-content">
+            <div class="card">
+                <h3>Card 1</h3>
+                <p>Content of Card 1</p>
+            </div>
+            <div class="card">
+                <h3>Card 2</h3>
+                <p>Content of Card 2</p>
+            </div>
+            <div class="card">
+                <h3>Card 3</h3>
+                <p>Content of Card 3</p>
+            </div>
+        </div>
+    </div>
+
+
+    <h1>Project 3</h1>
+    <div class="gallery">
+    <div class="product-card">
+        <img src="pexels-pixabay-56866.jpg" alt="Product 1">
+        <h3>Product Title 1</h3>
+    </div>
+    <div class="product-card">
+        <img src="pexels-pixabay-56866.jpg" alt="Product 2">
+        <h3>Product Title 2</h3>
+    </div>
+    <div class="product-card">
+        <img src="pexels-pixabay-56866.jpg" alt="Product 3">
+        <h3>Product Title 3</h3>
+    </div>
+    <div class="product-card">
+        <img src="pexels-pixabay-56866.jpg" alt="Product 1">
+        <h3>Product Title 4</h3>
+    </div>
+    <div class="product-card">
+        <img src="pexels-pixabay-56866.jpg" alt="Product 2">
+        <h3>Product Title 5</h3>
+    </div>
+    <div class="product-card">
+        <img src="pexels-pixabay-56866.jpg" alt="Product 3">
+        <h3>Product Title 6</h3>
+    </div>
+    <div class="product-card">
+        <img src="pexels-pixabay-56866.jpg" alt="Product 2">
+        <h3>Product Title 7</h3>
+    </div>
+    <div class="product-card">
+        <img src="pexels-pixabay-56866.jpg" alt="Product 3">
+        <h3>Product Title 8</h3>
+    </div>
+    </div>
+    
+    <h1>Project - 4</h1>
+    <header class="hero">
+        <h1>Modern Solutions for Your Business</h1>
+        <p>Build your brand with our premium design services.</p>
+        <button class="cta-btn">Get Started</button>
+    </header>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>Responsive Design</h3>
+            <p>Looks great on any screen size.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Fast Performance</h3>
+            <p>Optimized for speed and efficiency.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Customizable</h3>
+            <p>Easily adapt to your specific needs.</p>
+        </div>
+    </section>
+    <section class="bottom-cta">
+        <h2>Ready to grow?</h2>
+        <button class="cta-btn">Join Now</button>
+    </section>
+    project -5 
+    <section class="pricing-container">
+        <!-- Basic Plan -->
+        <div class="pricing-card">
+            <h3>Basic</h3>
+            <div class="price">$19<span>/mo</span></div>
+            <ul>
+                <li>5 Projects</li>
+                <li>Basic Analytics</li>
+                <li>Email Support</li>
+            </ul>
+            <a href="#" class="btn">Choose Plan</a>
+        </div>
+
+        <!-- Standard Plan (Highlighted) -->
+        <div class="pricing-card popular">
+            <div class="badge">Most Popular</div>
+            <h3>Standard</h3>
+            <div class="price">$49<span>/mo</span></div>
+             <ul>
+                <li>20 Projects</li>
+                <li>Advanced Analytics</li>
+                <li>Priority Support</li>
+                <li>Custom Themes</li>
+            </ul>
+            <a href="#" class="btn">Choose Plan</a>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="pricing-card">
+            <h3>Premium</h3>
+            <div class="price">$99<span>/mo</span></div>
+            <ul>
+                <li>Unlimited Projects</li>
+                <li>Real-time Data</li>
+                <li>24/7 Phone Support</li>
+                <li>Dedicated Account Manager</li>
+                 </ul>
+            <a href="#" class="btn">Choose Plan</a>
+        </div>
+    </section>
+    project - 6
+    <section class="testimonial-section">
+        <h2>What Our Customers Say</h2>
+        
+        <div class="slider-wrapper">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card">
+                <p class="quote">"The best service I've used in 2025. Highly recommended!"</p>
+                <div class="author">- Alex Johnson</div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card">
+                <p class="quote">"Incredible speed and support. It transformed our workflow."</p>
+                <div class="author">- Sarah Williams</div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card">
+                 <p class="quote">"Modern, sleek, and extremely easy to implement."</p>
+                <div class="author">- Michael Chen</div>
+            </div>
+
+            <!-- Testimonial 4 -->
+            <div class="testimonial-card">
+                <p class="quote">"A game changer for our design team. 5 stars!"</p>
+                <div class="author">- Emma Davis</div>
+            </div>
+        </div>
+        
+        <p class="scroll-hint">← Swipe to scroll →</p>
+    </section>
+    project - 7
+    <!-- Page Content Above -->
+    <div style="min-height: 50vh;"></div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Column 1: Brand/About -->
+            <div class="footer-column">
+                <h3>Nexus Design</h3>
+                <p>Leading the way in digital innovation since 2025. We create experiences that matter.</p>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Our Services</a></li>
+                    <li><a href="#">Recent Projects</a></li>
+                    <li><a href="#">Pricing Plans</a></li>
+                     <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Contact Info -->
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <p>123 Innovation Drive<br>Tech City, TC 54321</p>
+                <p>Email: <a href="mailto:hello@nexus.com">hello@nexus.com</a></p>
+                <p>Phone: +1 (555) 000-2025</p>
+            </div>
+
+            <!-- Column 4: Social Media -->
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" class="icon-box" aria-label="Facebook">FB</a>
+                    <a href="#" class="icon-box" aria-label="Twitter">TW</a>
+                     <a href="#" class="icon-box" aria-label="Instagram">IG</a>
+                    <a href="#" class="icon-box" aria-label="LinkedIn">LN</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Nexus Design. All rights reserved.</p>
+        </div>
+    project - 8 
+    <section class="team-section">
+        <h2 class="section-title">Meet Our Experts</h2>
+        
+        <div class="team-grid">
+            <!-- Team Member 1 -->
+            <div class="team-card">
+                <div class="image-wrapper">
+                    <img src="profile.png" alt="Team Member">
+                    <div class="hover-overlay">
+                        <p class="bio">10+ years experience in digital strategy and brand growth.</p>
+                        <div class="socials">
+                            <a href="#">LN</a> <a href="#">TW</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="info">
+                    <h3>Sarah Jenkins</h3>
+                    <p class="role">CEO & Founder</p>
+                  </div>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="team-card">
+                <div class="image-wrapper">
+                    <img src="profile.png" alt="Team Member">
+                    <div class="hover-overlay">
+                        <p class="bio">Lead designer focusing on minimalist and functional UI.</p>
+                        <div class="socials">
+                            <a href="#">BE</a> <a href="#">DR</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="info">
+                    <h3>Marcus Thorne</h3>
+                    <p class="role">Creative Director</p>
+                </div>
+                  </div>
+
+            <!-- Team Member 3 -->
+            <div class="team-card">
+                <div class="image-wrapper">
+                    <img src="profile.png" alt="Team Member">
+                    <div class="hover-overlay">
+                        <p class="bio">Full-stack expert specializing in scalable cloud architecture.</p>
+                        <div class="socials">
+                            <a href="#">GH</a> <a href="#">LN</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="info">
+                    <h3>Elena Rodriguez</h3>
+                    <p class="role">Lead Engineer</p>
+                </div>
+                 </div>
+
+            <!-- Team Member 4 -->
+            <div class="team-card">
+                <div class="image-wrapper">
+                    <img src="profile.png" alt="Team Member">
+                    <div class="hover-overlay">
+                        <p class="bio">Passionate about storytelling and engagement metrics.</p>
+                        <div class="socials">
+                            <a href="#">IG</a> <a href="#">TW</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="info">
+                    <h3>David Park</h3>
+                    <p class="role">Marketing Head</p>
+                </div>
+            </div>
+             </div>
+    </section>
+
+
+
+</body>
+</html>
